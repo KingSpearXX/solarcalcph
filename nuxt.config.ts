@@ -67,14 +67,14 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    // Lean: skip prerender (no in-process Nitro server), skip minification.
-    // Default: still prerender the static pages so first load is instant.
-    prerender: LEAN
-      ? { crawlLinks: false, routes: [] }
-      : {
-          crawlLinks: true,
-          routes: ['/', '/calculator', '/catalog', '/appliances', '/about'],
-        },
+    // Always prerender the listed routes — `nuxt generate` needs this to produce
+    // the static HTML files that nginx serves. In lean mode we just disable the
+    // link crawler so we render exactly these 5 pages and nothing more.
+    prerender: {
+      crawlLinks: !LEAN,
+      routes: ['/', '/calculator', '/catalog', '/appliances', '/about'],
+      failOnError: false,
+    },
     minify: !LEAN,
     sourceMap: !LEAN,
   },
