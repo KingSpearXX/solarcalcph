@@ -110,16 +110,23 @@ export function compareToExisting(
       `Inverter PV input is too small — your array would clip. Reduce panels or pick an inverter rated for ≥${Math.round(sizing.pv.wp)}Wp PV input.`,
     ))
   } else if (sysType !== 'grid-tie') {
-    // Standalone charge controller (off-grid with a non-hybrid inverter)
-    rows.push(makeRow(
+    // Standalone charge controller (off-grid with a non-hybrid inverter).
+    // The total array current can exceed any single buyable controller (~100A),
+    // so the recommendation is expressed as N × M A in parallel.
+    const cc = sizing.chargeController
+    const arrangementText = cc.count > 1
+      ? `${cc.count} × ${cc.perUnitAmps}A ${cc.type} in parallel (${cc.amps}A total)`
+      : `${cc.perUnitAmps}A ${cc.type}`
+    const ccRow = makeRow(
       'cc',
-      'Charge controller',
+      cc.count > 1 ? `Charge controller (${cc.count} × ${cc.perUnitAmps}A parallel)` : 'Charge controller',
       existing.chargeController.amps,
-      sizing.chargeController.amps,
+      cc.amps,
       'A',
       'Charge controller can handle the array current.',
-      `Controller is undersized — needs at least ${sizing.chargeController.amps}A ${sizing.chargeController.type}.`,
-    ))
+      `Controller is undersized — needs ${arrangementText}. ${cc.note ? 'Tip: step the battery bank up to a higher voltage to reduce current.' : ''}`,
+    )
+    rows.push(ccRow)
   }
 
   // Inverter — continuous + surge

@@ -3,6 +3,7 @@
 
 import wireTable from '~/content/wire-table.json'
 import type { SizingResult, WireSegment, PlanInput } from './types'
+import type { TopologyArrangement } from './topology'
 
 interface WireRow {
   awg: string
@@ -41,18 +42,28 @@ export function selectWire(
 export function computeWireSegments(
   input: PlanInput,
   sizing: SizingResult,
+  topology?: TopologyArrangement | null,
 ): WireSegment[] {
   const v = input.systemVoltage
   const runs = input.wireRunMeters ?? {}
   const systemType = input.systemType ?? 'off-grid'
 
+  // When the user has specified a real topology, use the actual string voltage
+  // and array Isc — these are usually much higher voltage / lower current than
+  // the system-voltage estimate, which makes the recommended wire much smaller.
+  const stringVoltage = topology ? topology.vmpString : null
+  const stringIsc = topology ? topology.iscArray : null
+
   let segments: WireSegment[]
 
   if (systemType === 'grid-tie') {
     // Grid-tie: PV string runs straight to a string inverter, then to AC panel.
-    // Use a conservative DC string voltage for sizing (assume 150V DC for typical strings).
-    const dcVoltage = 150
-    const dcCurrent = Math.ceil((sizing.pv.wp / dcVoltage) * 1.25)
+    // Prefer the actual topology voltage if known, otherwise fall back to a
+    // conservative 150V default.
+    const dcVoltage = stringVoltage ?? 150
+    const dcCurrent = stringIsc
+      ? Math.ceil(stringIsc * 1.25)
+      : Math.ceil((sizing.pv.wp / dcVoltage) * 1.25)
     const acCurrent = Math.ceil(sizing.inverter.continuousW / 230)
     segments = [
       {
@@ -74,12 +85,18 @@ export function computeWireSegments(
     ]
   } else {
     // Off-grid and hybrid share the same DC topology.
+    // PV→CC segment uses string voltage when topology is known.
+    const pvCcVoltage = stringVoltage ?? v
+    const pvCcCurrent = stringIsc
+      ? Math.ceil(stringIsc * 1.25)
+      : sizing.chargeController.amps
+
     segments = [
       {
         id: 'pv-cc',
         label: 'PV array → Charge Controller',
-        current: sizing.chargeController.amps,
-        voltage: v,
+        current: pvCcCurrent,
+        voltage: pvCcVoltage,
         lengthMeters: runs.pvToCc ?? DEFAULT_RUN_M,
         recommended: null,
       },

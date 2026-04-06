@@ -59,6 +59,8 @@
       </div>
     </div>
 
+    <WiringTopology :plan="plan" />
+
     <div class="card">
       <h2><i class="pi pi-share-alt" /> Wiring Diagram</h2>
       <ClientOnly>
@@ -125,6 +127,7 @@
 import Button from 'primevue/button'
 import { computed, ref } from 'vue'
 import WiringDiagramSvg from '~/components/diagram/WiringDiagramSvg.vue'
+import WiringTopology from '~/components/calculator/WiringTopology.vue'
 import SafetyChecklist from '~/components/safety/SafetyChecklist.vue'
 import productsData from '~/content/products.json'
 import disclaimers from '~/content/disclaimers.json'

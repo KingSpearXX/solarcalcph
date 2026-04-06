@@ -4,7 +4,7 @@
     "type": "panel",
     "brand": "Canadian Solar",
     "model": "HiKu6 CS6L-450MS",
-    "specs": { "wp": 450, "voc": 41.0, "vmp": 34.2, "isc": 13.93, "imp": 13.16 },
+    "specs": { "wp": 450, "voc": 41.0, "vmp": 34.2, "isc": 13.93, "imp": 13.16, "tempCoeffVocPctPerC": -0.27 },
     "pricePhp": 7800,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -16,7 +16,7 @@
     "type": "panel",
     "brand": "Jinko",
     "model": "Tiger Pro 550W",
-    "specs": { "wp": 550, "voc": 49.85, "vmp": 41.84, "isc": 13.95, "imp": 13.15 },
+    "specs": { "wp": 550, "voc": 49.85, "vmp": 41.84, "isc": 13.95, "imp": 13.15, "tempCoeffVocPctPerC": -0.28 },
     "pricePhp": 9500,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -28,7 +28,7 @@
     "type": "panel",
     "brand": "Trina / Generic",
     "model": "Mono 100W",
-    "specs": { "wp": 100, "voc": 22.5, "vmp": 18.0, "isc": 5.85, "imp": 5.56 },
+    "specs": { "wp": 100, "voc": 22.5, "vmp": 18.0, "isc": 5.85, "imp": 5.56, "tempCoeffVocPctPerC": -0.30 },
     "pricePhp": 2200,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -40,7 +40,7 @@
     "type": "panel",
     "brand": "Generic",
     "model": "Mono 200W",
-    "specs": { "wp": 200, "voc": 22.6, "vmp": 18.6, "isc": 11.4, "imp": 10.75 },
+    "specs": { "wp": 200, "voc": 22.6, "vmp": 18.6, "isc": 11.4, "imp": 10.75, "tempCoeffVocPctPerC": -0.30 },
     "pricePhp": 4200,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -102,7 +102,7 @@
     "type": "charge-controller",
     "brand": "EPEver",
     "model": "Tracer 3210AN (30A MPPT)",
-    "specs": { "amps": 30, "type": "MPPT", "maxPv": 100, "systemVoltage": [12, 24] },
+    "specs": { "amps": 30, "type": "MPPT", "maxPv": 100, "maxPvVoc": 100, "maxPvIsc": 40, "mpptVoltMin": 14, "mpptVoltMax": 92, "systemVoltage": [12, 24] },
     "pricePhp": 4500,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -114,7 +114,7 @@
     "type": "charge-controller",
     "brand": "EPEver",
     "model": "Tracer 4215BN (40A MPPT)",
-    "specs": { "amps": 40, "type": "MPPT", "maxPv": 150, "systemVoltage": [12, 24] },
+    "specs": { "amps": 40, "type": "MPPT", "maxPv": 150, "maxPvVoc": 150, "maxPvIsc": 50, "mpptVoltMin": 14, "mpptVoltMax": 138, "systemVoltage": [12, 24] },
     "pricePhp": 6800,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -126,7 +126,7 @@
     "type": "charge-controller",
     "brand": "Victron",
     "model": "SmartSolar 150/60",
-    "specs": { "amps": 60, "type": "MPPT", "maxPv": 150, "systemVoltage": [12, 24, 48] },
+    "specs": { "amps": 60, "type": "MPPT", "maxPv": 150, "maxPvVoc": 150, "maxPvIsc": 50, "mpptVoltMin": 16, "mpptVoltMax": 145, "systemVoltage": [12, 24, 48] },
     "pricePhp": 28000,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -138,7 +138,7 @@
     "type": "charge-controller",
     "brand": "Generic",
     "model": "PWM 30A",
-    "specs": { "amps": 30, "type": "PWM", "maxPv": 50, "systemVoltage": [12, 24] },
+    "specs": { "amps": 30, "type": "PWM", "maxPv": 50, "maxPvVoc": 50, "maxPvIsc": 30, "mpptVoltMin": 14, "mpptVoltMax": 30, "systemVoltage": [12, 24] },
     "pricePhp": 850,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -175,7 +175,7 @@
     "type": "inverter",
     "brand": "Growatt",
     "model": "SPF 3500 ES (Hybrid)",
-    "specs": { "watts": 3500, "surgeWatts": 7000, "type": "hybrid-pure-sine", "inputVoltage": 24, "outputVoltage": 230 },
+    "specs": { "watts": 3500, "surgeWatts": 7000, "type": "hybrid-pure-sine", "inputVoltage": 24, "outputVoltage": 230, "maxPvInputW": 4500, "maxPvVoc": 145, "maxPvIsc": 18, "mpptVoltMin": 60, "mpptVoltMax": 115 },
     "pricePhp": 38000,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -187,7 +187,7 @@
     "type": "inverter",
     "brand": "Deye / Sun-2KTL",
     "model": "5kW Hybrid 48V",
-    "specs": { "watts": 5000, "surgeWatts": 10000, "type": "hybrid-pure-sine", "inputVoltage": 48, "outputVoltage": 230 },
+    "specs": { "watts": 5000, "surgeWatts": 10000, "type": "hybrid-pure-sine", "inputVoltage": 48, "outputVoltage": 230, "maxPvInputW": 6500, "maxPvVoc": 500, "maxPvIsc": 25, "mpptVoltMin": 125, "mpptVoltMax": 425 },
     "pricePhp": 65000,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -200,7 +200,7 @@
     "type": "inverter",
     "brand": "Growatt",
     "model": "MIN 3000TL-X (Grid-tie)",
-    "specs": { "watts": 3000, "surgeWatts": 6000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230 },
+    "specs": { "watts": 3000, "surgeWatts": 6000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230, "maxPvInputW": 4500, "maxPvVoc": 550, "maxPvIsc": 13.5, "mpptVoltMin": 80, "mpptVoltMax": 550 },
     "pricePhp": 32000,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -212,7 +212,7 @@
     "type": "inverter",
     "brand": "Huawei",
     "model": "SUN2000-5KTL-L1 (Grid-tie)",
-    "specs": { "watts": 5000, "surgeWatts": 10000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230 },
+    "specs": { "watts": 5000, "surgeWatts": 10000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230, "maxPvInputW": 7500, "maxPvVoc": 600, "maxPvIsc": 15, "mpptVoltMin": 90, "mpptVoltMax": 560 },
     "pricePhp": 58000,
     "lastChecked": "2026-03-15",
     "sources": [
@@ -224,7 +224,7 @@
     "type": "inverter",
     "brand": "Solis",
     "model": "S6-GR1P8K-LV (Grid-tie)",
-    "specs": { "watts": 8000, "surgeWatts": 16000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230 },
+    "specs": { "watts": 8000, "surgeWatts": 16000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230, "maxPvInputW": 12000, "maxPvVoc": 600, "maxPvIsc": 16, "mpptVoltMin": 90, "mpptVoltMax": 520 },
     "pricePhp": 75000,
     "lastChecked": "2026-03-15",
     "sources": [

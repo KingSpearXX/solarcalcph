@@ -7,6 +7,20 @@ import type {
   LoadItem, PlanInput, PlanResult, BatteryChemistry, SystemType, LoadInputMode,
   CalcMode, ExistingSystem,
 } from '~/utils/types'
+import productsData from '~/content/products.json'
+
+interface CatalogProduct {
+  id: string
+  type: string
+  brand: string
+  model: string
+  specs: Record<string, any>
+}
+const PRODUCTS = productsData as CatalogProduct[]
+function findProduct(id: string | null): CatalogProduct | undefined {
+  if (!id) return undefined
+  return PRODUCTS.find(p => p.id === id)
+}
 
 interface PlanState {
   calcMode: CalcMode
@@ -57,9 +71,14 @@ interface PlanState {
   gridTieOffsetPct: number
   gridTiePanelId: string | null
   gridTieInverterId: string | null
+
+  // Wiring topology config (Plan mode)
+  topologyPanelId: string | null
+  topologyControllerId: string | null
+  topologyAmbientLowC: number
 }
 
-const STORAGE_KEY = 'solarcalc.plan.v7'
+const STORAGE_KEY = 'solarcalc.plan.v8'
 
 function loadInitial(): PlanState {
   const fallback: PlanState = {
@@ -107,6 +126,10 @@ function loadInitial(): PlanState {
     gridTieOffsetPct: 90,
     gridTiePanelId: null,
     gridTieInverterId: null,
+
+    topologyPanelId: null,
+    topologyControllerId: null,
+    topologyAmbientLowC: 15,
   }
   if (typeof window === 'undefined') return fallback
   try {
@@ -173,6 +196,66 @@ export const usePlanStore = defineStore('plan', {
           inverterToAcPanel: state.wireInverterToAcPanel,
         },
         gridTieOffsetPct: state.gridTieOffsetPct,
+        topology: this.topologyInput,
+      }
+    },
+
+    /** Resolves the panel + controller specs for topology computation.
+     * In Plan mode, sourced from catalog dropdowns; in Check mode, derived
+     * from the user's existing-system fields. The engine fills in the panel
+     * count from sizing.pv.wp so we don't need it here. */
+    topologyInput(state) {
+      // Plan mode: catalog selection
+      if (state.calcMode === 'plan') {
+        const panelProd = findProduct(state.topologyPanelId)
+        const ctrlProd = findProduct(state.topologyControllerId)
+        if (!panelProd || !ctrlProd) return undefined
+        return {
+          panel: {
+            wp: Number(panelProd.specs.wp),
+            voc: Number(panelProd.specs.voc),
+            vmp: Number(panelProd.specs.vmp),
+            isc: Number(panelProd.specs.isc),
+            imp: Number(panelProd.specs.imp),
+            tempCoeffVocPctPerC: Number(panelProd.specs.tempCoeffVocPctPerC ?? -0.30),
+          },
+          controller: {
+            maxPvVoc: Number(ctrlProd.specs.maxPvVoc ?? ctrlProd.specs.maxPv ?? 100),
+            maxPvIsc: Number(ctrlProd.specs.maxPvIsc ?? ctrlProd.specs.amps ?? 30),
+            mpptVoltMin: Number(ctrlProd.specs.mpptVoltMin ?? 14),
+            mpptVoltMax: Number(ctrlProd.specs.mpptVoltMax ?? 100),
+          },
+          ambientTempLowC: state.topologyAmbientLowC,
+        }
+      }
+      // Check mode: derive from existing-system inputs
+      if (state.existPanelWp <= 0 || state.existPanelCount <= 0) return undefined
+      const wp = state.existPanelWp
+      // Generic mono-panel ratios so we can estimate Voc/Vmp/Isc from wattage
+      const voc = wp * 0.0917
+      const vmp = wp * 0.076
+      const imp = wp / vmp
+      const isc = imp * 1.06
+      const hybridLike =
+        state.existInverterType === 'hybrid' || state.existInverterType === 'grid-tie'
+      const ctrl = hybridLike
+        ? {
+            maxPvVoc: 500,
+            maxPvIsc: state.existInverterMaxPvA || 18,
+            mpptVoltMin: 60,
+            mpptVoltMax: 425,
+          }
+        : {
+            maxPvVoc: 150,
+            maxPvIsc: Math.max(state.existCcAmps, 30),
+            mpptVoltMin: 14,
+            mpptVoltMax: 138,
+          }
+      return {
+        panel: { wp, voc, vmp, isc, imp, tempCoeffVocPctPerC: -0.30 },
+        panelCount: state.existPanelCount, // exact for check mode
+        controller: ctrl,
+        ambientTempLowC: state.topologyAmbientLowC,
       }
     },
     result(): PlanResult {
@@ -251,6 +334,14 @@ export const usePlanStore = defineStore('plan', {
       } else {
         this.billMonthlyPhp = Math.round(this.billMonthlyKwh * this.billTariffPhpPerKwh)
       }
+      this.persist()
+    },
+    setTopologyPanel(id: string | null) {
+      this.topologyPanelId = id
+      this.persist()
+    },
+    setTopologyController(id: string | null) {
+      this.topologyControllerId = id
       this.persist()
     },
     setRegion(id: string, psh: number) {

@@ -93,8 +93,9 @@ export function sizeChargeController(
   // NEC 690.8: continuous current factor of 1.25 on PV → battery charging current.
   const baseCurrent = pvWp / systemVoltage
   const amps = Math.ceil(baseCurrent * 1.25)
-  // MPPT recommended above ~400Wp or 24V+ systems for efficiency
-  const type: 'PWM' | 'MPPT' = pvWp >= 400 || systemVoltage >= 24 ? 'MPPT' : 'PWM'
+  // MPPT is the modern default — only recommend PWM for tiny 12V trickle setups
+  // (under 200Wp) where the price difference still matters.
+  const type: 'PWM' | 'MPPT' = pvWp >= 200 || systemVoltage >= 24 ? 'MPPT' : 'PWM'
 
   // Pick a sensible per-unit rating. If the total exceeds what a single
   // controller can handle, recommend N parallel controllers (each capped at 100A).
@@ -113,12 +114,20 @@ export function sizeChargeController(
   return { amps, type, perUnitAmps, count, note }
 }
 
+// Real-world inverters always advertise a surge rating that exceeds their
+// continuous rating — typically 2× for pure-sine units. We floor the calculated
+// surge at 2× continuous so the recommendation matches buyable hardware even
+// when all loads are purely resistive (surgeFactor 1).
+const SURGE_OVER_CONTINUOUS = 2
+
 export function sizeInverter(loads: LoadItem[]): { continuousW: number; surgeW: number } {
   const running = peakRunningW(loads)
   const surge = peakSurgeW(loads)
   // 25% headroom on continuous capacity
   const continuousW = Math.ceil(running * 1.25)
-  const surgeW = Math.ceil(surge)
+  // Surge: take whichever is larger between the load-derived surge sum and the
+  // physical inverter minimum (2× continuous).
+  const surgeW = Math.max(Math.ceil(surge), continuousW * SURGE_OVER_CONTINUOUS)
   return { continuousW, surgeW }
 }
 
@@ -230,7 +239,7 @@ export function computeSizing(input: PlanInput): SizingResult {
   } else {
     if (loadMode === 'bill') {
       invContinuousW = Math.ceil(pRunning * 1.25)
-      invSurgeW = pSurge
+      invSurgeW = Math.max(pSurge, invContinuousW * SURGE_OVER_CONTINUOUS)
     } else {
       const inv = sizeInverter(input.loads)
       invContinuousW = inv.continuousW

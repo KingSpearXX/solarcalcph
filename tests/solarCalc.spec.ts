@@ -119,6 +119,32 @@ describe('inverter sizing', () => {
     expect(result.continuousW).toBe(150) // 120 * 1.25
     expect(result.surgeW).toBe(360)
   })
+
+  it('floors surge at 2× continuous for purely resistive loads', () => {
+    // 5 LEDs, all surgeFactor 1 → calculated surge = 50W which is < continuous.
+    // Real inverters always advertise surge ≥ 2× continuous, so the result
+    // should be floored at 2× continuous, not the load-derived 50W.
+    const leds: LoadItem[] = [
+      { id: 'led', name: 'LED', watts: 10, surgeFactor: 1, hoursPerDay: 6, qty: 5 },
+    ]
+    const result = sizeInverter(leds)
+    expect(result.continuousW).toBe(63) // ceil(50 * 1.25)
+    expect(result.surgeW).toBeGreaterThanOrEqual(result.continuousW * 2)
+  })
+
+  it('inverter surge is always greater than or equal to continuous', () => {
+    // Property-based sanity check across multiple load mixes
+    const cases: LoadItem[][] = [
+      [{ id: 'a', name: 'a', watts: 10,   surgeFactor: 1, hoursPerDay: 1, qty: 1 }],
+      [{ id: 'b', name: 'b', watts: 100,  surgeFactor: 1, hoursPerDay: 1, qty: 5 }],
+      [{ id: 'c', name: 'c', watts: 500,  surgeFactor: 2, hoursPerDay: 1, qty: 1 }],
+      [{ id: 'd', name: 'd', watts: 1000, surgeFactor: 3, hoursPerDay: 1, qty: 1 }],
+    ]
+    for (const loads of cases) {
+      const r = sizeInverter(loads)
+      expect(r.surgeW).toBeGreaterThanOrEqual(r.continuousW)
+    }
+  })
 })
 
 describe('end-to-end scenarios', () => {

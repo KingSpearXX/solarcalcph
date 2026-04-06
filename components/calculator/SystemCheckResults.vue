@@ -38,6 +38,8 @@
       </ul>
     </div>
 
+    <WiringTopology :plan="plan" />
+
     <div class="card">
       <h2><i class="pi pi-bolt" /> What the engine recommends</h2>
       <p class="muted" style="margin-top: 0;">
@@ -52,7 +54,7 @@
           <div class="label">Battery bank</div>
           <div class="value">{{ Math.round(s.battery.wh).toLocaleString('en-PH') }}<span class="unit">Wh</span></div>
         </div>
-        <div v-if="s.chargeController.required" class="stat">
+        <div v-if="s.chargeController.required && !hasBuiltInMppt" class="stat">
           <div class="label">Charge controller</div>
           <div class="value">
             <template v-if="s.chargeController.count > 1">
@@ -64,8 +66,11 @@
           </div>
         </div>
         <div class="stat">
-          <div class="label">Inverter</div>
+          <div class="label">{{ inverterRecommendLabel }}</div>
           <div class="value">{{ s.inverter.continuousW }}<span class="unit">W ({{ s.inverter.surgeW }}W surge)</span></div>
+          <div v-if="hasBuiltInMppt" class="muted cc-note">
+            Built-in MPPT covers the array — no separate charge controller needed.
+          </div>
         </div>
       </div>
     </div>
@@ -85,6 +90,7 @@ import Button from 'primevue/button'
 import { computed } from 'vue'
 import type { PlanResult, CheckStatus } from '~/utils/types'
 import { useExport } from '~/composables/useExport'
+import WiringTopology from '~/components/calculator/WiringTopology.vue'
 
 const props = defineProps<{ plan: PlanResult }>()
 const s = computed(() => props.plan.sizing)
@@ -107,6 +113,21 @@ function iconFor(status: CheckStatus): string {
     default:      return 'pi pi-minus-circle'
   }
 }
+
+// Detect whether the user's existing inverter has built-in MPPT (hybrid /
+// grid-tie all-in-ones). If so, hide the standalone CC stat in the engine
+// recommends panel and label the inverter accordingly.
+const hasBuiltInMppt = computed(() => {
+  const t = props.plan.input.existing?.inverter.type
+  return t === 'hybrid' || t === 'grid-tie'
+})
+const inverterRecommendLabel = computed(() => {
+  const t = props.plan.sizing.inverter.type
+  if (hasBuiltInMppt.value) return 'Inverter (with built-in MPPT)'
+  if (t === 'hybrid')   return 'Hybrid inverter'
+  if (t === 'grid-tie') return 'Grid-tie inverter'
+  return 'Inverter'
+})
 </script>
 
 <style scoped>
@@ -145,4 +166,5 @@ function iconFor(status: CheckStatus): string {
 .check-numbers { font-size: 14px; margin: 4px 0; }
 .check-message { font-size: 12px; line-height: 1.4; }
 .export-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cc-note { font-size: 11px; line-height: 1.3; margin-top: 4px; }
 </style>

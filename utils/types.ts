@@ -96,6 +96,26 @@ export interface PlanInput {
   // Sized for ~80–90% in the Philippines because exported energy
   // is bought back at the (lower) generation rate, not full retail.
   gridTieOffsetPct?: number
+  // Wiring topology — if both a panel and a controller are supplied, the
+  // engine computes the recommended series/parallel arrangements.
+  topology?: {
+    panel?: {
+      wp: number
+      voc: number
+      vmp: number
+      isc: number
+      imp: number
+      tempCoeffVocPctPerC?: number
+    }
+    panelCount?: number
+    controller?: {
+      maxPvVoc: number
+      maxPvIsc: number
+      mpptVoltMin: number
+      mpptVoltMax: number
+    }
+    ambientTempLowC?: number
+  }
 }
 
 export interface SizingResult {
@@ -179,5 +199,6 @@ export interface PlanResult {
   wires: WireSegment[]
   safety: SafetyRecommendation[]
   check?: CheckResult       // only present when calcMode === 'check'
+  topology?: import('./topology').TopologyResult
   generatedAt: string
 }
