@@ -1,0 +1,12 @@
+[
+  { "awg": "14", "mm2": 2.08, "ampacity": 15, "ohmsPerMeter": 0.00828 },
+  { "awg": "12", "mm2": 3.31, "ampacity": 20, "ohmsPerMeter": 0.00521 },
+  { "awg": "10", "mm2": 5.26, "ampacity": 30, "ohmsPerMeter": 0.00328 },
+  { "awg": "8",  "mm2": 8.37, "ampacity": 40, "ohmsPerMeter": 0.00206 },
+  { "awg": "6",  "mm2": 13.3, "ampacity": 55, "ohmsPerMeter": 0.00130 },
+  { "awg": "4",  "mm2": 21.2, "ampacity": 70, "ohmsPerMeter": 0.000815 },
+  { "awg": "2",  "mm2": 33.6, "ampacity": 95, "ohmsPerMeter": 0.000513 },
+  { "awg": "1/0","mm2": 53.5, "ampacity": 125, "ohmsPerMeter": 0.000323 },
+  { "awg": "2/0","mm2": 67.4, "ampacity": 145, "ohmsPerMeter": 0.000256 },
+  { "awg": "4/0","mm2": 107,  "ampacity": 195, "ohmsPerMeter": 0.000161 }
+]

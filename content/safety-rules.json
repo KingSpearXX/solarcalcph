@@ -1,0 +1,74 @@
+[
+  {
+    "id": "anti-islanding",
+    "appliesTo": "grid-tie",
+    "label": "Anti-islanding protection",
+    "factor": 0,
+    "appliedTo": "static",
+    "unit": "",
+    "rationale": "Required for grid-tied systems — inverter must disconnect from the grid during outages (UL 1741 / IEEE 1547). Built into all certified grid-tie inverters."
+  },
+  {
+    "id": "ac-disconnect",
+    "appliesTo": "grid-tie",
+    "label": "AC disconnect (utility-required)",
+    "factor": 0,
+    "appliedTo": "static",
+    "unit": "",
+    "rationale": "A visible, lockable AC disconnect is typically required by Meralco / your local DU for net-metered systems so linemen can isolate your inverter."
+  },
+  {
+    "id": "pv-cc-fuse",
+    "appliesTo": "pv-cc",
+    "label": "PV array fuse / breaker",
+    "factor": 1.56,
+    "appliedTo": "isc",
+    "unit": "A",
+    "rationale": "NEC 690.8(A)(1) — PV continuous current factor 1.25 × 1.25 = 1.56 × short-circuit current."
+  },
+  {
+    "id": "battery-fuse",
+    "appliesTo": "battery",
+    "label": "Battery main fuse",
+    "factor": 1.25,
+    "appliedTo": "maxDcCurrent",
+    "unit": "A",
+    "rationale": "NEC 240.4 — protect battery cables at 125% of the maximum continuous DC current."
+  },
+  {
+    "id": "ac-output-breaker",
+    "appliesTo": "ac",
+    "label": "Inverter AC output breaker",
+    "factor": 1.25,
+    "appliedTo": "acCurrent",
+    "unit": "A",
+    "rationale": "Sized for inverter rated continuous AC current with 125% safety margin."
+  },
+  {
+    "id": "spd",
+    "appliesTo": "system",
+    "label": "Surge Protective Device (SPD)",
+    "factor": 0,
+    "appliedTo": "static",
+    "unit": "",
+    "rationale": "Recommended for any roof-mounted PV array — protects equipment from lightning-induced surges."
+  },
+  {
+    "id": "grounding",
+    "appliesTo": "system",
+    "label": "Equipment grounding",
+    "factor": 0,
+    "appliedTo": "static",
+    "unit": "",
+    "rationale": "Bond all metal frames, mounts, and enclosures to a grounding electrode (NEC 690.43)."
+  },
+  {
+    "id": "dc-disconnect",
+    "appliesTo": "system",
+    "label": "DC disconnect switch",
+    "factor": 0,
+    "appliedTo": "static",
+    "unit": "",
+    "rationale": "Required for safe servicing — isolates PV array from charge controller (NEC 690.13)."
+  }
+]

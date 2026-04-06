@@ -1,0 +1,282 @@
+[
+  {
+    "id": "panel-canadian-450",
+    "type": "panel",
+    "brand": "Canadian Solar",
+    "model": "HiKu6 CS6L-450MS",
+    "specs": { "wp": 450, "voc": 41.0, "vmp": 34.2, "isc": 13.93, "imp": 13.16 },
+    "pricePhp": 7800,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=canadian+solar+450w", "sellerNote": "Search results" }
+    ]
+  },
+  {
+    "id": "panel-jinko-550",
+    "type": "panel",
+    "brand": "Jinko",
+    "model": "Tiger Pro 550W",
+    "specs": { "wp": 550, "voc": 49.85, "vmp": 41.84, "isc": 13.95, "imp": 13.15 },
+    "pricePhp": 9500,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=jinko%20550w%20solar%20panel" }
+    ]
+  },
+  {
+    "id": "panel-trina-100",
+    "type": "panel",
+    "brand": "Trina / Generic",
+    "model": "Mono 100W",
+    "specs": { "wp": 100, "voc": 22.5, "vmp": 18.0, "isc": 5.85, "imp": 5.56 },
+    "pricePhp": 2200,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=100w+solar+panel+mono" }
+    ]
+  },
+  {
+    "id": "panel-mono-200",
+    "type": "panel",
+    "brand": "Generic",
+    "model": "Mono 200W",
+    "specs": { "wp": 200, "voc": 22.6, "vmp": 18.6, "isc": 11.4, "imp": 10.75 },
+    "pricePhp": 4200,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=200w+solar+panel" }
+    ]
+  },
+
+  {
+    "id": "battery-lifepo4-12v-100ah",
+    "type": "battery",
+    "brand": "Generic LiFePO4",
+    "model": "12V 100Ah",
+    "specs": { "voltage": 12, "ah": 100, "wh": 1280, "chemistry": "LiFePO4", "dod": 0.8, "cycles": 4000 },
+    "pricePhp": 16500,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=lifepo4+12v+100ah" }
+    ]
+  },
+  {
+    "id": "battery-lifepo4-12v-200ah",
+    "type": "battery",
+    "brand": "Generic LiFePO4",
+    "model": "12V 200Ah",
+    "specs": { "voltage": 12, "ah": 200, "wh": 2560, "chemistry": "LiFePO4", "dod": 0.8, "cycles": 4000 },
+    "pricePhp": 28000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=lifepo4+12v+200ah" }
+    ]
+  },
+  {
+    "id": "battery-lifepo4-48v-100ah",
+    "type": "battery",
+    "brand": "Generic LiFePO4",
+    "model": "48V 100Ah Server Rack",
+    "specs": { "voltage": 51.2, "ah": 100, "wh": 5120, "chemistry": "LiFePO4", "dod": 0.8, "cycles": 6000 },
+    "pricePhp": 78000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=48v+100ah+lifepo4" }
+    ]
+  },
+  {
+    "id": "battery-agm-12v-100ah",
+    "type": "battery",
+    "brand": "Generic AGM",
+    "model": "12V 100Ah Deep Cycle",
+    "specs": { "voltage": 12, "ah": 100, "wh": 1200, "chemistry": "AGM", "dod": 0.5, "cycles": 600 },
+    "pricePhp": 8500,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=agm+12v+100ah+deep+cycle" }
+    ]
+  },
+
+  {
+    "id": "cc-mppt-30a",
+    "type": "charge-controller",
+    "brand": "EPEver",
+    "model": "Tracer 3210AN (30A MPPT)",
+    "specs": { "amps": 30, "type": "MPPT", "maxPv": 100, "systemVoltage": [12, 24] },
+    "pricePhp": 4500,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=epever+tracer+3210an" }
+    ]
+  },
+  {
+    "id": "cc-mppt-40a",
+    "type": "charge-controller",
+    "brand": "EPEver",
+    "model": "Tracer 4215BN (40A MPPT)",
+    "specs": { "amps": 40, "type": "MPPT", "maxPv": 150, "systemVoltage": [12, 24] },
+    "pricePhp": 6800,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=epever+tracer+4215bn" }
+    ]
+  },
+  {
+    "id": "cc-mppt-60a",
+    "type": "charge-controller",
+    "brand": "Victron",
+    "model": "SmartSolar 150/60",
+    "specs": { "amps": 60, "type": "MPPT", "maxPv": 150, "systemVoltage": [12, 24, 48] },
+    "pricePhp": 28000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=victron+smartsolar+150%2F60" }
+    ]
+  },
+  {
+    "id": "cc-pwm-30a",
+    "type": "charge-controller",
+    "brand": "Generic",
+    "model": "PWM 30A",
+    "specs": { "amps": 30, "type": "PWM", "maxPv": 50, "systemVoltage": [12, 24] },
+    "pricePhp": 850,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=pwm+30a+solar+charge+controller" }
+    ]
+  },
+
+  {
+    "id": "inverter-pure-1000",
+    "type": "inverter",
+    "brand": "Generic",
+    "model": "1000W Pure Sine 12V",
+    "specs": { "watts": 1000, "surgeWatts": 2000, "type": "pure-sine", "inputVoltage": 12, "outputVoltage": 230 },
+    "pricePhp": 5500,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=pure+sine+inverter+1000w+12v" }
+    ]
+  },
+  {
+    "id": "inverter-pure-2000",
+    "type": "inverter",
+    "brand": "Generic",
+    "model": "2000W Pure Sine 24V",
+    "specs": { "watts": 2000, "surgeWatts": 4000, "type": "pure-sine", "inputVoltage": 24, "outputVoltage": 230 },
+    "pricePhp": 11500,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=pure+sine+inverter+2000w+24v" }
+    ]
+  },
+  {
+    "id": "inverter-hybrid-3.5kw",
+    "type": "inverter",
+    "brand": "Growatt",
+    "model": "SPF 3500 ES (Hybrid)",
+    "specs": { "watts": 3500, "surgeWatts": 7000, "type": "hybrid-pure-sine", "inputVoltage": 24, "outputVoltage": 230 },
+    "pricePhp": 38000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=growatt+spf+3500" }
+    ]
+  },
+  {
+    "id": "inverter-hybrid-5kw-48v",
+    "type": "inverter",
+    "brand": "Deye / Sun-2KTL",
+    "model": "5kW Hybrid 48V",
+    "specs": { "watts": 5000, "surgeWatts": 10000, "type": "hybrid-pure-sine", "inputVoltage": 48, "outputVoltage": 230 },
+    "pricePhp": 65000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=deye+5kw+hybrid+inverter" }
+    ]
+  },
+
+  {
+    "id": "inverter-gridtie-3kw",
+    "type": "inverter",
+    "brand": "Growatt",
+    "model": "MIN 3000TL-X (Grid-tie)",
+    "specs": { "watts": 3000, "surgeWatts": 6000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230 },
+    "pricePhp": 32000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=growatt+min+3000tl" }
+    ]
+  },
+  {
+    "id": "inverter-gridtie-5kw",
+    "type": "inverter",
+    "brand": "Huawei",
+    "model": "SUN2000-5KTL-L1 (Grid-tie)",
+    "specs": { "watts": 5000, "surgeWatts": 10000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230 },
+    "pricePhp": 58000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=huawei+sun2000+5ktl" }
+    ]
+  },
+  {
+    "id": "inverter-gridtie-8kw",
+    "type": "inverter",
+    "brand": "Solis",
+    "model": "S6-GR1P8K-LV (Grid-tie)",
+    "specs": { "watts": 8000, "surgeWatts": 16000, "type": "grid-tie", "inputVoltage": 230, "outputVoltage": 230 },
+    "pricePhp": 75000,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=solis+grid+tie+inverter+8kw" }
+    ]
+  },
+  {
+    "id": "bos-mc4-pair",
+    "type": "accessory",
+    "brand": "Generic",
+    "model": "MC4 Connector Pair",
+    "specs": {},
+    "pricePhp": 60,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=mc4+connector" }
+    ]
+  },
+  {
+    "id": "bos-pv-cable-6mm-per-m",
+    "type": "accessory",
+    "brand": "Generic",
+    "model": "PV Cable 6mm² (per meter)",
+    "specs": { "mm2": 6 },
+    "pricePhp": 95,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=pv+cable+6mm" }
+    ]
+  },
+  {
+    "id": "bos-dc-breaker-63a",
+    "type": "accessory",
+    "brand": "Generic",
+    "model": "DC Breaker 63A",
+    "specs": { "amps": 63, "voltage": "DC" },
+    "pricePhp": 350,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Shopee", "url": "https://shopee.ph/search?keyword=dc+breaker+63a" }
+    ]
+  },
+  {
+    "id": "bos-spd-dc",
+    "type": "accessory",
+    "brand": "Generic",
+    "model": "DC Surge Protector (SPD)",
+    "specs": {},
+    "pricePhp": 1200,
+    "lastChecked": "2026-03-15",
+    "sources": [
+      { "store": "Lazada", "url": "https://www.lazada.com.ph/catalog/?q=dc+spd+solar" }
+    ]
+  }
+]

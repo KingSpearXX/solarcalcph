@@ -1,0 +1,11 @@
+{
+  "default": "meralco",
+  "providers": [
+    { "id": "meralco",     "name": "Meralco",                  "phpPerKwh": 12.00, "note": "Approximate residential rate; varies by consumption tier." },
+    { "id": "veco",        "name": "VECO (Cebu)",              "phpPerKwh": 11.50 },
+    { "id": "davao-light", "name": "Davao Light",              "phpPerKwh": 11.00 },
+    { "id": "ileco",       "name": "ILECO (Iloilo)",           "phpPerKwh": 11.20 },
+    { "id": "aklan",       "name": "AKELCO (Aklan)",           "phpPerKwh": 13.00 },
+    { "id": "other",       "name": "Other / unknown",          "phpPerKwh": 11.50 }
+  ]
+}

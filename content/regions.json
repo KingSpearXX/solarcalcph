@@ -1,0 +1,19 @@
+[
+  { "id": "ncr", "name": "Metro Manila (NCR)", "psh": 4.7, "ambientTempC": 32 },
+  { "id": "car", "name": "Cordillera (Baguio area)", "psh": 4.5, "ambientTempC": 22 },
+  { "id": "region-1", "name": "Ilocos Region", "psh": 5.1, "ambientTempC": 30 },
+  { "id": "region-2", "name": "Cagayan Valley", "psh": 4.8, "ambientTempC": 30 },
+  { "id": "region-3", "name": "Central Luzon", "psh": 5.0, "ambientTempC": 32 },
+  { "id": "region-4a", "name": "CALABARZON", "psh": 4.8, "ambientTempC": 32 },
+  { "id": "region-4b", "name": "MIMAROPA", "psh": 4.9, "ambientTempC": 31 },
+  { "id": "region-5", "name": "Bicol Region", "psh": 4.4, "ambientTempC": 30 },
+  { "id": "region-6", "name": "Western Visayas", "psh": 5.1, "ambientTempC": 31 },
+  { "id": "region-7", "name": "Central Visayas (Cebu)", "psh": 5.2, "ambientTempC": 31 },
+  { "id": "region-8", "name": "Eastern Visayas", "psh": 4.6, "ambientTempC": 30 },
+  { "id": "region-9", "name": "Zamboanga Peninsula", "psh": 5.0, "ambientTempC": 31 },
+  { "id": "region-10", "name": "Northern Mindanao", "psh": 4.9, "ambientTempC": 30 },
+  { "id": "region-11", "name": "Davao Region", "psh": 5.0, "ambientTempC": 31 },
+  { "id": "region-12", "name": "SOCCSKSARGEN", "psh": 5.1, "ambientTempC": 31 },
+  { "id": "region-13", "name": "Caraga", "psh": 4.7, "ambientTempC": 30 },
+  { "id": "barmm", "name": "BARMM", "psh": 5.0, "ambientTempC": 31 }
+]
