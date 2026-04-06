@@ -1,10 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import Aura from '@primevue/themes/aura'
 
+// Lean build mode: enable with `LEAN=1 npm run build` (or use `npm run build:lean`).
+// Disables source maps, minification, prerendering, Workbox asset scanning, and
+// devtools — all the steps that balloon RAM use during a Nuxt + Vite build.
+const LEAN = process.env.LEAN === '1' || process.env.LEAN === 'true'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
-  devtools: { enabled: true },
-  typescript: { strict: true },
+  devtools: { enabled: !LEAN },
+  typescript: { strict: !LEAN, typeCheck: false },
+  sourcemap: LEAN ? false : { server: true, client: true },
 
   modules: [
     '@primevue/nuxt-module',
@@ -48,13 +54,29 @@ export default defineNuxtConfig({
     server: {
       allowedHosts: true,
     },
+    // In lean mode skip minification and source maps — both spike memory.
+    build: LEAN
+      ? {
+          minify: false,
+          sourcemap: false,
+          cssMinify: false,
+          reportCompressedSize: false,
+          chunkSizeWarningLimit: 2000,
+        }
+      : undefined,
   },
 
   nitro: {
-    prerender: {
-      crawlLinks: true,
-      routes: ['/', '/calculator', '/catalog', '/appliances', '/about'],
-    },
+    // Lean: skip prerender (no in-process Nitro server), skip minification.
+    // Default: still prerender the static pages so first load is instant.
+    prerender: LEAN
+      ? { crawlLinks: false, routes: [] }
+      : {
+          crawlLinks: true,
+          routes: ['/', '/calculator', '/catalog', '/appliances', '/about'],
+        },
+    minify: !LEAN,
+    sourceMap: !LEAN,
   },
 
   pwa: {
@@ -71,17 +93,23 @@ export default defineNuxtConfig({
         { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
       ],
     },
-    workbox: {
-      navigateFallback: '/',
-      globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,json}'],
-      runtimeCaching: [
-        {
-          urlPattern: /^\/api\/.*/,
-          handler: 'StaleWhileRevalidate',
-          options: { cacheName: 'api-cache' },
+    workbox: LEAN
+      ? {
+          // Lean mode: minimal Workbox precache so it doesn't scan the whole output.
+          navigateFallback: '/',
+          globPatterns: ['**/*.{html,css,js}'],
+        }
+      : {
+          navigateFallback: '/',
+          globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,json}'],
+          runtimeCaching: [
+            {
+              urlPattern: /^\/api\/.*/,
+              handler: 'StaleWhileRevalidate',
+              options: { cacheName: 'api-cache' },
+            },
+          ],
         },
-      ],
-    },
     devOptions: { enabled: false },
   },
 })

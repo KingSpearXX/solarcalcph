@@ -4,8 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",
+    "dev:lean": "LEAN=1 NODE_OPTIONS=\"--max-old-space-size=1024\" nuxt dev",
     "build": "nuxt build",
+    "build:lean": "LEAN=1 NODE_OPTIONS=\"--max-old-space-size=1536\" nuxt build",
     "generate": "nuxt generate",
+    "generate:lean": "LEAN=1 NODE_OPTIONS=\"--max-old-space-size=1536\" nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
